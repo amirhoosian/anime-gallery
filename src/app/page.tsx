@@ -1,14 +1,24 @@
-import { getHeroPosts, getPostsByLabel } from "@/lib/data";
-import Image from "next/image";
 import { HeroSection } from "./components/Hero";
+import { CardSection } from "./components/CardSection";
+import EpisodeSection from "./components/EpisodeSection";
+import PopularSection from "./components/PopularSection";
+import { fetchHero } from "../lib/anilist";
+import SeasonalSection from "./components/SeasonalSection";
+import { Footer } from "./components/Footer";
 
 export default async function Home() {
-  const heroSlides = await getHeroPosts();
-  const episode = await getPostsByLabel("Naruto Shippuden");
+  // Fetch data from AniList API
+  const sliders = await fetchHero(1, 5); // Get first page, 5 items
+  const cardData = await fetchHero(1, 20); // Get data for cards
 
   return (
     <div>
-      <HeroSection sliders={heroSlides} episode={episode} />
+      <HeroSection sliders={sliders} />
+      <CardSection data={cardData} />
+      <EpisodeSection />
+      <PopularSection />
+      <SeasonalSection />
+      <Footer />
     </div>
   );
 }
