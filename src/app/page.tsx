@@ -1,10 +1,10 @@
 import { HeroSection } from "./components/Hero";
 import { CardSection } from "./components/CardSection";
 import EpisodeSection from "./components/EpisodeSection";
-import PopularSection from "./components/PopularSection";
 import { fetchHero } from "../lib/anilist";
 import SeasonalSection from "./components/SeasonalSection";
 import { Footer } from "./components/Footer";
+import { PopularSection } from "./components/PopularSection";
 
 export default async function Home() {
   // Fetch data from AniList API

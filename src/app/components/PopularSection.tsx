@@ -1,8 +1,19 @@
-import { fetchPopular } from "@/lib/anilist";
+"use client";
+import { AniMedia, fetchPopular } from "@/lib/anilist";
 import { AnimeCard } from "./AnimeCard";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
 
-export const PopularSection = async () => {
-  const data = await fetchPopular(1, 5);
+import { useEffect, useState } from "react";
+
+export const PopularSection = () => {
+  const [data, setData] = useState<AniMedia[]>([]);
+
+  useEffect(() => {
+    fetchPopular(1, 100).then(setData);
+  }, []);
 
   return (
     <section className="relative  z-20 px-6 flex flex-col gap-5">
@@ -11,13 +22,24 @@ export const PopularSection = async () => {
           Popular Anime
         </h2>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+      <Swiper
+        modules={[Navigation]}
+        navigation
+        spaceBetween={16}
+        slidesPerView={2}
+        breakpoints={{
+          640: { slidesPerView: 3 },
+          1024: { slidesPerView: 5 },
+        }}
+        className="w-full"
+      >
+        {" "}
         {data.map((anime) => (
-          <AnimeCard key={anime.id} item={anime} />
+          <SwiperSlide key={anime.id}>
+            <AnimeCard item={anime} />
+          </SwiperSlide>
         ))}
-      </div>
+      </Swiper>
     </section>
   );
 };
-
-export default PopularSection;

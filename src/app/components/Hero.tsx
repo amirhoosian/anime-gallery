@@ -53,17 +53,13 @@ export const HeroSection = ({ sliders = [] }: HeroSectionProps) => {
                     {it.title.romaji}
                   </h1>
 
-                  {it.genres?.length ? (
-                    <p className="mt-2 text-sm opacity-80">
-                      {it.genres.slice(0, 3).join(" / ")}
-                    </p>
-                  ) : null}
+                  <p className="mt-2 text-sm opacity-80">
+                    {it.genres!.slice(0, 3).join(" / ")}
+                  </p>
 
-                  {it.description ? (
-                    <p className="mt-3 md:mt-4 text-sm md:text-base opacity-90 line-clamp-3 md:line-clamp-4">
-                      {it.description}
-                    </p>
-                  ) : null}
+                  <p className="mt-3 md:mt-4 text-sm md:text-base opacity-90 line-clamp-3 md:line-clamp-4">
+                    {it.description}
+                  </p>
 
                   <a
                     href={it.siteUrl}
