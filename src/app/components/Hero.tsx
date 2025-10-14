@@ -63,7 +63,7 @@ export const HeroSection = ({ sliders = [] }: HeroSectionProps) => {
 
                   <a
                     href={it.siteUrl}
-                    className="mt-5 inline-flex items-center rounded-md bg-red-600 hover:bg-red-700 px-5 py-3 font-semibold transition-colors"
+                    className="mt-5 inline-flex items-center justify-center rounded-md bg-red-600 hover:bg-red-700 px-5 py-3 font-semibold transition-colors w-full sm:w-auto"
                   >
                     READ MORE
                   </a>

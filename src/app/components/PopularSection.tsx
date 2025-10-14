@@ -3,16 +3,13 @@ import { AniMedia, fetchPopular } from "@/lib/anilist";
 import { AnimeCard } from "./AnimeCard";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-
 import { useEffect, useState } from "react";
 
 export const PopularSection = () => {
   const [data, setData] = useState<AniMedia[]>([]);
 
   useEffect(() => {
-    fetchPopular(1, 100).then(setData);
+    fetchPopular(1, 5).then(setData);
   }, []);
 
   return (

@@ -10,7 +10,7 @@ type Props = { data: AniMedia[] };
 
 export const CardSection = ({ data }: Props) => {
   return (
-    <section className="relative transform -translate-y-36 z-20 px-6 flex flex-col gap-5">
+    <section className="md:relative md:transform md:-translate-y-36 md:z-20 px-6 flex flex-col gap-5">
       <div className="px-0.5 flex  ">
         <h1 className="text-white text-2xl">Top Picks for You</h1>
       </div>
